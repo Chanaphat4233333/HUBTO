@@ -1,0 +1,85 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:MySocketApp.Views"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="1000" d:DesignHeight="600"
+             x:Class="MySocketApp.Views.ObjectDetectView">
+    <Grid RowDefinitions="Auto, *, Auto">
+        
+        <!-- Header -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,20">
+            <TextBlock Text="Object Detection" FontSize="28" FontWeight="Bold" Foreground="White" />
+            <TextBlock Text="Identify and locate multiple objects in images with confidence scores." FontSize="14" Foreground="#888888" Margin="0,4,0,0" />
+        </StackPanel>
+
+        <!-- Main Panel with Viewport & Results -->
+        <Grid Grid.Row="1" ColumnDefinitions="*, 280">
+            <!-- Viewport Area -->
+            <Border Grid.Column="0" Background="#141414" BorderBrush="#333333" BorderThickness="2" CornerRadius="12" ClipToBounds="True">
+                <Grid>
+                    <!-- Placeholder (แสดงตอนยังไม่มีภาพ) -->
+                    <StackPanel x:Name="PlaceholderPanel" VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="15">
+                        <PathIcon Data="M21,19V5C21,3.89 20.1,3 19,3H5A2,2 0 0,0 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19M8,10L10.5,13.5L14,9L18.5,15H5L8,10Z" 
+                                  Width="48" Height="48" Foreground="#555555" />
+                        <TextBlock Text="No image loaded" FontSize="16" Foreground="#888888" HorizontalAlignment="Center" />
+                        <TextBlock x:Name="LoadingText" Text="Uploading &amp; Processing..." FontSize="16" Foreground="#007ACC" IsVisible="False" HorizontalAlignment="Center" />
+                    </StackPanel>
+
+                    <!-- Carousel สำหรับแสดงภาพที่โหลดมาแล้ว -->
+                    <Carousel x:Name="ImageCarousel" IsVisible="False">
+                        <Carousel.ItemTemplate>
+                            <DataTemplate x:DataType="local:ImageModel">
+                                <Grid RowDefinitions="*, Auto">
+                                    <!-- รูปภาพ -->
+                                    <Image Grid.Row="0" Source="{Binding ImageData}" Stretch="Uniform" Margin="10"/>
+                                    <!-- ชื่อรูปภาพ -->
+                                    <Border Grid.Row="1" Background="#AA000000" Padding="10" HorizontalAlignment="Center" CornerRadius="8" Margin="0,0,0,10">
+                                        <TextBlock Text="{Binding Title}" FontSize="16" FontWeight="Bold" Foreground="White" />
+                                    </Border>
+                                </Grid>
+                            </DataTemplate>
+                        </Carousel.ItemTemplate>
+                    </Carousel>
+
+                    <!-- ปุ่มเลื่อนซ้าย/ขวา -->
+                    <Button x:Name="BtnPrev" Content="◀" FontSize="20" Background="#88000000" Foreground="White" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="10" Click="OnPrevClicked" IsVisible="False"/>
+                    <Button x:Name="BtnNext" Content="▶" FontSize="20" Background="#88000000" Foreground="White" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="10" Click="OnNextClicked" IsVisible="False"/>
+                </Grid>
+            </Border>
+            
+            <!-- Classification Results Panel -->
+            <Border Grid.Column="1" Margin="15,0,0,0" Background="#111111" BorderBrush="#333333" BorderThickness="1" CornerRadius="12" Padding="20">
+                <StackPanel Spacing="15">
+                    <TextBlock Text="Classification Results" FontSize="18" FontWeight="Bold" Foreground="White" Margin="0,0,0,10"/>
+                    
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="THA Class" FontSize="12" Foreground="#888888" FontWeight="Medium"/>
+                        <TextBlock x:Name="TxtTHAClass" Text="-" FontSize="16" FontWeight="SemiBold" Foreground="White"/>
+                    </StackPanel>
+                    
+                    <Separator Background="#222222" Height="1" />
+                    
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="Stem Class" FontSize="12" Foreground="#888888" FontWeight="Medium"/>
+                        <TextBlock x:Name="TxtStemClass" Text="-" FontSize="16" FontWeight="SemiBold" Foreground="White"/>
+                    </StackPanel>
+                    
+                    <Separator Background="#222222" Height="1" />
+                    
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="Cup Class" FontSize="12" Foreground="#888888" FontWeight="Medium"/>
+                        <TextBlock x:Name="TxtCupClass" Text="-" FontSize="16" FontWeight="SemiBold" Foreground="White"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Control Panel -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="12" Margin="0,20,0,0">
+            <Button Classes="ActionButton" Content="Start Detection" />
+            <!-- เพิ่ม Event Click สำหรับ Upload -->
+            <Button Classes="ActionButton" Content="Upload Image" Background="Transparent" Foreground="White" BorderBrush="White" BorderThickness="1" Click="OnUploadImageClicked" />
+        </StackPanel>
+    </Grid>
+</UserControl>

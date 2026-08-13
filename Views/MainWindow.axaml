@@ -1,0 +1,132 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:MySocketApp.ViewModels"
+        xmlns:views="using:MySocketApp.Views"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="1100" d:DesignHeight="650"
+        x:Class="MySocketApp.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="HUBTO!"
+        Background="#000000"
+        Foreground="White"
+        WindowStartupLocation="CenterScreen">
+
+    <Design.DataContext>
+        <!-- This only sets the DataContext for the previewer in an IDE,
+             to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
+        <vm:MainViewModel />
+    </Design.DataContext>
+
+    <Window.Styles>
+        <!-- Menu Button Style -->
+        <Style Selector="Button.MenuButton">
+            <Setter Property="Background" Value="White" />
+            <Setter Property="Foreground" Value="#333333" />
+            <Setter Property="Height" Value="45" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="HorizontalContentAlignment" Value="Left" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Padding" Value="15,0,0,0" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Margin" Value="0,5,0,5" />
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="Background" Duration="0:0:0.15" />
+                    <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.15" />
+                </Transitions>
+            </Setter>
+        </Style>
+        <!-- Hover state for Menu Button -->
+        <Style Selector="Button.MenuButton:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#E5E5E5" />
+            <Setter Property="TextBlock.Foreground" Value="#111111" />
+        </Style>
+        <!-- Pressed state -->
+        <Style Selector="Button.MenuButton:pressed">
+            <Setter Property="RenderTransform" Value="scale(0.98)" />
+        </Style>
+
+        <!-- Accent/Action Button Style -->
+        <Style Selector="Button.ActionButton">
+            <Setter Property="Background" Value="White" />
+            <Setter Property="Foreground" Value="#000000" />
+            <Setter Property="Padding" Value="20,10" />
+            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="Background" Duration="0:0:0.15" />
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Button.ActionButton:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#E5E5E5" />
+            <Setter Property="TextBlock.Foreground" Value="#000000" />
+        </Style>
+    </Window.Styles>
+
+    <Grid ColumnDefinitions="18*, 82*">
+        <!-- Left Side: Menu Panel (18% width) -->
+        <Border Grid.Column="0" Background="#333333" Padding="15,25,15,25">
+            <Grid RowDefinitions="Auto, *, Auto">
+                
+                <!-- Logo & Brand Header -->
+                <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="10" Margin="0,0,0,40" HorizontalAlignment="Center">
+                    <PathIcon Data="M12,9A3,3 0 0,0 9,12A3,3 0 0,0 12,15A3,3 0 0,0 15,12A3,3 0 0,0 12,9M12,4.5C7,4.5 2.73,7.61 1,12C2.73,16.39 7,19.5 12,19.5C17,19.5 21.27,16.39 23,12C21.27,7.61 17,4.5 12,4.5Z" 
+                              Width="24" Height="24" Foreground="White" />
+                    <TextBlock Text="HUBTO!" FontSize="18" FontWeight="Black" Foreground="White" VerticalAlignment="Center" LetterSpacing="1" />
+                </StackPanel>
+
+                <!-- Navigation Menu -->
+                <StackPanel Grid.Row="1" Spacing="5" VerticalAlignment="Top">
+                    <Button Classes="MenuButton" 
+                            Command="{Binding NavigateCommand}" 
+                            CommandParameter="Home">
+                        <StackPanel Orientation="Horizontal" Spacing="12">
+                            <PathIcon Data="M10,20V14H14V20H19V12H22L12,3L2,12H5V20H10Z" Width="18" Height="18" Foreground="#333333" />
+                            <TextBlock Text="Home" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                    <Button Classes="MenuButton" 
+                            Command="{Binding NavigateCommand}" 
+                            CommandParameter="Object-Detect">
+                        <StackPanel Orientation="Horizontal" Spacing="12">
+                            <PathIcon Data="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4M12,6A6,6 0 0,0 6,12A6,6 0 0,0 12,18A6,6 0 0,0 18,12A6,6 0 0,0 12,6M12,8A4,4 0 0,1 16,12A4,4 0 0,1 12,16A4,4 0 0,1 8,12A4,4 0 0,1 12,8Z" Width="18" Height="18" Foreground="#333333" />
+                            <TextBlock Text="Object-Detect" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                    <Button Classes="MenuButton" 
+                            Command="{Binding NavigateCommand}" 
+                            CommandParameter="Segmentation">
+                        <StackPanel Orientation="Horizontal" Spacing="12">
+                            <PathIcon Data="M12,2.69L19.75,7.17V16.14L12,20.62L4.25,16.14V7.17L12,2.69M12,4.86L6,8.33V15L12,18.46L18,15V8.33L12,4.86Z" Width="18" Height="18" Foreground="#333333" />
+                            <TextBlock Text="Segmentation" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+
+                <!-- Footer Status -->
+                <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center" Opacity="0.7">
+                    <Ellipse Width="8" Height="8" Fill="#4CAF50" VerticalAlignment="Center" />
+                    <TextBlock Text="System Online" FontSize="11" Foreground="White" VerticalAlignment="Center" />
+                </StackPanel>
+                
+            </Grid>
+        </Border>
+
+        <!-- Right Side: Display Area (82% width) -->
+        <Border Grid.Column="1" Background="#000000" Padding="40">
+            <Grid>
+                <views:HomeView IsVisible="{Binding IsHomeVisible}" />
+                <views:ObjectDetectView IsVisible="{Binding IsObjectDetectVisible}" />
+                <views:SegmentationView IsVisible="{Binding IsSegmentationVisible}" />
+            </Grid>
+        </Border>
+    </Grid>
+
+</Window>

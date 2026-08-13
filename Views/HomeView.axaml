@@ -1,0 +1,55 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="500"
+             x:Class="MySocketApp.Views.HomeView">
+    <Grid RowDefinitions="Auto, Auto, *">
+        <!-- Title -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,25">
+            <TextBlock Text="Welcome to Vision Studio" FontSize="32" FontWeight="Bold" Foreground="White" />
+            <TextBlock Text="Select a module from the sidebar to begin processing images or video feeds." FontSize="14" Foreground="#888888" Margin="0,8,0,0" />
+        </StackPanel>
+        
+        <!-- Feature Quick Stats -->
+        <Grid Grid.Row="1" ColumnDefinitions="*, *, *" Margin="0,0,0,30">
+            <Border Grid.Column="0" Background="#111111" BorderBrush="#333333" BorderThickness="1" CornerRadius="10" Padding="20" Margin="0,0,10,0">
+                <StackPanel Spacing="5">
+                    <TextBlock Text="PIPELINE STATUS" FontSize="11" Foreground="#888888" FontWeight="SemiBold" LetterSpacing="0.5" />
+                    <TextBlock Text="Idle" FontSize="20" FontWeight="Bold" Foreground="White" />
+                </StackPanel>
+            </Border>
+            <Border Grid.Column="1" Background="#111111" BorderBrush="#333333" BorderThickness="1" CornerRadius="10" Padding="20" Margin="10,0,10,0">
+                <StackPanel Spacing="5">
+                    <TextBlock Text="DETECTED OBJECTS" FontSize="11" Foreground="#888888" FontWeight="SemiBold" LetterSpacing="0.5" />
+                    <TextBlock Text="0 total" FontSize="20" FontWeight="Bold" Foreground="White" />
+                </StackPanel>
+            </Border>
+            <Border Grid.Column="2" Background="#111111" BorderBrush="#333333" BorderThickness="1" CornerRadius="10" Padding="20" Margin="10,0,0,0">
+                <StackPanel Spacing="5">
+                    <TextBlock Text="ACCELERATION" FontSize="11" Foreground="#888888" FontWeight="SemiBold" LetterSpacing="0.5" />
+                    <TextBlock Text="GPU (CUDA)" FontSize="20" FontWeight="Bold" Foreground="White" />
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Main Welcome Dashboard Card -->
+        <Border Grid.Row="2" Background="#111111" BorderBrush="#222222" BorderThickness="1" CornerRadius="12" Padding="30">
+            <Grid RowDefinitions="*, Auto">
+                <StackPanel Spacing="15">
+                    <TextBlock Text="Get Started" FontSize="22" FontWeight="SemiBold" Foreground="White" />
+                    <TextBlock Text="Vision Studio is built to run real-time AI computer vision tasks including:" TextWrapping="Wrap" Foreground="#CCCCCC" />
+                    <StackPanel Orientation="Horizontal" Spacing="10" Margin="10,5,0,0">
+                        <Ellipse Width="6" Height="6" Fill="White" VerticalAlignment="Center" />
+                        <TextBlock Text="Object Detection using high-performance models (detecting person, car, etc.)" Foreground="#AAAAAA"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="10" Margin="10,5,0,0">
+                        <Ellipse Width="6" Height="6" Fill="White" VerticalAlignment="Center" />
+                        <TextBlock Text="Semantic Segmentation (masking objects dynamically with classification maps)" Foreground="#AAAAAA"/>
+                    </StackPanel>
+                </StackPanel>
+                <TextBlock Grid.Row="1" Text="Created using Avalonia &amp; MVVM Pattern" FontSize="12" Foreground="#555555" HorizontalAlignment="Right" />
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>
