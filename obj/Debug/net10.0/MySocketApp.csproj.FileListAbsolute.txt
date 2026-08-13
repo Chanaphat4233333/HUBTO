@@ -90,3 +90,4 @@
 /home/chanaphat/MySocketApp/obj/Debug/net10.0/MySocketApp.pdb
 /home/chanaphat/MySocketApp/obj/Debug/net10.0/MySocketApp.genruntimeconfig.cache
 /home/chanaphat/MySocketApp/obj/Debug/net10.0/ref/MySocketApp.dll
+/home/chanaphat/MySocketApp/obj/Debug/net10.0/MySocketApp.sourcelink.json

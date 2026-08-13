@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MySocketApp")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8011760847c9827afa47fa368559ffbced4026c2")]
 [assembly: System.Reflection.AssemblyProductAttribute("MySocketApp")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MySocketApp")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -16,6 +16,9 @@ namespace MySocketApp.Views
     {
         // สร้าง Collection สำหรับเก็บรายการภาพที่จะแสดงใน Carousel
         private ObservableCollection<ImageModel> _imageList = new ObservableCollection<ImageModel>();
+        
+        // ตัวแปรสำหรับเก็บ Base64 ของภาพที่ถูกอัปโหลด เพื่อรอปุ่ม Start Detection เรียกใช้
+        private string? _currentBase64Image;
 
         public ObjectDetectView()
         {
@@ -23,10 +26,9 @@ namespace MySocketApp.Views
             ImageCarousel.ItemsSource = _imageList;
         }
 
-        // เมื่อกดปุ่ม Upload Image
+        // 1. เมื่อกดปุ่ม Upload Image (ทำหน้าที่แค่เลือกไฟล์, แปลง Base64 และแสดงภาพต้นฉบับ)
         private async void OnUploadImageClicked(object? sender, RoutedEventArgs e)
         {
-            // 1. เปิดหน้าต่างเลือกไฟล์
             var topLevel = TopLevel.GetTopLevel(this);
             if (topLevel == null) return;
             var files = await topLevel.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
@@ -41,64 +43,92 @@ namespace MySocketApp.Views
 
             if (files.Count >= 1)
             {
-                // เปลี่ยน UI เป็นสถานะกำลังโหลด
-                PlaceholderPanel.IsVisible = true;
-                LoadingText.IsVisible = true;
-                ImageCarousel.IsVisible = false;
-                BtnPrev.IsVisible = false;
-                BtnNext.IsVisible = false;
-                _imageList.Clear();
-                TxtTHAClass.Text = "-";
-                TxtStemClass.Text = "-";
-                TxtCupClass.Text = "-";
-
                 try
                 {
-                    // 2. อ่านไฟล์และแปลงเป็น Base64
+                    // อ่านไฟล์และแปลงเป็น Base64
                     await using var stream = await files[0].OpenReadAsync();
                     using var memoryStream = new MemoryStream();
                     await stream.CopyToAsync(memoryStream);
                     byte[] imageBytes = memoryStream.ToArray();
-                    string base64String = Convert.ToBase64String(imageBytes);
+                    
+                    // เก็บค่า Base64 ไว้ในตัวแปรของคลาส เพื่อรอให้ปุ่ม Start Detection นำไปใช้
+                    _currentBase64Image = Convert.ToBase64String(imageBytes);
+
+                    // เคลียร์ข้อมูลเก่า
+                    _imageList.Clear();
+                    TxtTHAClass.Text = "-";
+                    TxtStemClass.Text = "-";
+                    TxtCupClass.Text = "-";
 
                     // เก็บภาพต้นฉบับไว้แสดงเป็นภาพแรก
-                    _imageList.Add(new ImageModel { Title = "Original Image", ImageData = Base64ToBitmap(base64String) });
+                    _imageList.Add(new ImageModel { Title = "Original Image", ImageData = Base64ToBitmap(_currentBase64Image) });
 
-                    // 3. ยิง API
-                    await SendImageToApi(base64String);
-
-                    // 4. แสดง Carousel เมื่อโหลดเสร็จ
-                    if (_imageList.Count > 0)
-                    {
-                        PlaceholderPanel.IsVisible = false;
-                        ImageCarousel.IsVisible = true;
-                        BtnPrev.IsVisible = true;
-                        BtnNext.IsVisible = true;
-                    }
+                    // อัปเดต UI ให้แสดงแค่ภาพต้นฉบับ (ยังไม่แสดงปุ่มเลื่อนเพราะมีภาพเดียว)
+                    PlaceholderPanel.IsVisible = false;
+                    ImageCarousel.IsVisible = true;
+                    BtnPrev.IsVisible = false;
+                    BtnNext.IsVisible = false;
                 }
                 catch (Exception ex)
                 {
-                    // จัดการ Error (เช่น แสดง Popup หรือ TextBlock แดงๆ)
                     Console.WriteLine($"Error: {ex.Message}");
-                }
-                finally
-                {
-                    LoadingText.IsVisible = false;
                 }
             }
         }
 
+        // 2. เมื่อกดปุ่ม Start Detection (นำ Base64 ที่เก็บไว้ยิง API)
+        private async void OnStartDetectionClicked(object? sender, RoutedEventArgs e)
+        {
+            // ตรวจสอบว่ามีการอัปโหลดภาพหรือยัง
+            if (string.IsNullOrEmpty(_currentBase64Image))
+            {
+                Console.WriteLine("Please upload an image first.");
+                return;
+            }
+
+            // เปลี่ยน UI เป็นสถานะกำลังประมวลผล
+            LoadingText.Text = "Processing...";
+            PlaceholderPanel.IsVisible = true;
+            LoadingText.IsVisible = true;
+            ImageCarousel.IsVisible = false;
+            BtnPrev.IsVisible = false;
+            BtnNext.IsVisible = false;
+
+            try
+            {
+                // ยิง API ด้วย Base64 ที่เก็บไว้
+                await SendImageToApi(_currentBase64Image);
+
+                // หากมีภาพมากกว่า 1 (Original + ภาพจาก API) ให้แสดงปุ่มเลื่อน
+                if (_imageList.Count > 1)
+                {
+                    BtnPrev.IsVisible = true;
+                    BtnNext.IsVisible = true;
+                }
+                
+                PlaceholderPanel.IsVisible = false;
+                ImageCarousel.IsVisible = true;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error during detection: {ex.Message}");
+            }
+            finally
+            {
+                LoadingText.IsVisible = false;
+            }
+        }
+
+        // 3. ฟังก์ชันสำหรับยิง API 
         private async Task SendImageToApi(string base64Image)
         {
             using var client = new HttpClient();
-            client.Timeout = TimeSpan.FromMinutes(2); // เผื่อโมเดลประมวลผลนาน
+            client.Timeout = TimeSpan.FromMinutes(2);
 
-            // สร้าง Payload JSON
             var payload = new { image_base64 = base64Image };
             var jsonPayload = JsonSerializer.Serialize(payload);
             var content = new StringContent(jsonPayload, Encoding.UTF8, "application/json");
 
-            // ยิง Request
             var response = await client.PostAsync("http://127.0.0.1:9334/api/v1/ob-detection", content);
             
             if (response.IsSuccessStatusCode)
@@ -108,13 +138,11 @@ namespace MySocketApp.Views
 
                 if (result != null && result.status == "success")
                 {
-                    // ทยอยแปลง Base64 ที่ได้กลับมาเป็นภาพ แล้วเพิ่มเข้า Carousel ตามลำดับ
                     AddImageToList("BBox Image", result.bbox_image64);
                     AddImageToList("THA Heatmap", result.THA_heatmap);
                     AddImageToList("Stem Heatmap", result.Stem_heatmap);
                     AddImageToList("Cup Heatmap", result.Cup_heatmap);
 
-                    // แสดงผลลัพธ์ที่เป็นข้อความคลาสโดยตรงโดยไม่ต้องแปลง Base64 (และรองรับการแปลงค่า JSON Element ทุกรูปแบบ)
                     TxtTHAClass.Text = JsonElementToString(result.THA_class);
                     TxtStemClass.Text = JsonElementToString(result.Stem_class);
                     TxtCupClass.Text = JsonElementToString(result.Cup_class);
@@ -122,7 +150,6 @@ namespace MySocketApp.Views
             }
         }
 
-        // ฟังก์ชันช่วยจัดการแปลงค่า JsonElement (รองรับ Array, String, Number, Boolean) เป็น String
         private string JsonElementToString(JsonElement element)
         {
             if (element.ValueKind == JsonValueKind.Undefined || element.ValueKind == JsonValueKind.Null)
@@ -155,48 +182,34 @@ namespace MySocketApp.Views
             }
         }
 
-        // ฟังก์ชันแปลง Base64 เป็น Avalonia Bitmap
         private Bitmap? Base64ToBitmap(string base64String)
         {
             try
             {
-                // ตัด header (เช่น data:image/png;base64,) ออกหาก API ส่งกลับมาด้วย
                 if (base64String.Contains(","))
                 {
                     base64String = base64String.Split(',')[1];
                 }
-
                 byte[] bytes = Convert.FromBase64String(base64String);
                 using var ms = new MemoryStream(bytes);
                 return new Bitmap(ms);
             }
             catch
             {
-                return null; // ถ้าภาพแปลงไม่ได้ให้ข้ามไป
+                return null;
             }
         }
 
-        // ปุ่มเลื่อนภาพซ้าย
-        private void OnPrevClicked(object? sender, RoutedEventArgs e)
-        {
-            ImageCarousel.Previous();
-        }
-
-        // ปุ่มเลื่อนภาพขวา
-        private void OnNextClicked(object? sender, RoutedEventArgs e)
-        {
-            ImageCarousel.Next();
-        }
+        private void OnPrevClicked(object? sender, RoutedEventArgs e) => ImageCarousel.Previous();
+        private void OnNextClicked(object? sender, RoutedEventArgs e) => ImageCarousel.Next();
     }
 
-    // โมเดลสำหรับเก็บข้อมูลแต่ละภาพในสไลด์
     public class ImageModel
     {
         public string Title { get; set; } = string.Empty;
         public Bitmap? ImageData { get; set; }
     }
 
-    // คลาสสำหรับรับค่า JSON จาก API
     public class ApiResponse
     {
         public string? status { get; set; }
