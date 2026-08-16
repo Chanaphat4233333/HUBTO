@@ -1,0 +1,190 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:MySocketApp.ViewModels"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="1000" d:DesignHeight="600"
+             x:Class="MySocketApp.Views.HMIView"
+             x:DataType="vm:HMIViewModel">
+    
+    <Grid RowDefinitions="Auto, Auto, *">
+        <!-- 1. Header Section -->
+        <Grid Grid.Row="0" ColumnDefinitions="*, Auto" Margin="0,0,0,15">
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="HMI Dashboard" FontSize="28" FontWeight="Bold" Foreground="White" />
+                <TextBlock Text="Human Machine Interface - Industrial PLC Controller Panel." FontSize="14" Foreground="#888888" Margin="0,4,0,0" />
+            </StackPanel>
+            
+            <!-- PLC Controller Card -->
+            <Border Grid.Column="1" Background="#1E1E1E" BorderBrush="#333333" BorderThickness="1.5" CornerRadius="8" Padding="15,8">
+                <StackPanel Orientation="Horizontal" Spacing="15" VerticalAlignment="Center">
+                    <StackPanel Spacing="2">
+                        <TextBlock Text="PLC SYSTEM" FontSize="10" FontWeight="Bold" Foreground="#888888"/>
+                        <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                            <Ellipse Width="8" Height="8" Fill="{Binding PlcStatusColor}" VerticalAlignment="Center"/>
+                            <TextBlock Text="{Binding PlcStatusText}" FontSize="13" FontWeight="Bold" Foreground="{Binding PlcStatusColor}" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </StackPanel>
+                    
+                    <Separator Width="1" Height="25" Background="#333333" />
+                    
+                    <!-- Main PLC Toggle Switch -->
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBlock Text="PLC POWER" FontSize="11" Foreground="#CCCCCC" VerticalAlignment="Center"/>
+                        <ToggleSwitch IsChecked="{Binding IsPlcActive, Mode=TwoWay}" 
+                                      OnContent="ON" 
+                                      OffContent="OFF" 
+                                      Theme="{StaticResource SimpleToggleSwitch}" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Spacer / Status Alert if PLC is OFF -->
+        <Border Grid.Row="1" IsVisible="{Binding !IsPlcActive}" Background="#3F1B1B" BorderBrush="#EF4444" BorderThickness="1" CornerRadius="8" Padding="15,10" Margin="0,0,0,15">
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <PathIcon Data="M13,13H11V7H13M13,17H11V15H13M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z" Foreground="#EF4444" Width="18" Height="18"/>
+                <TextBlock Text="PLC is offline or powered off. Turn on PLC Power switch to start monitoring." VerticalAlignment="Center" Foreground="#FCA5A5" FontSize="13" FontWeight="Medium"/>
+            </StackPanel>
+        </Border>
+
+        <!-- 2. Sensor Cards Section -->
+        <Grid Grid.Row="2" ColumnDefinitions="*, *">
+            
+            <!-- A. Thermal Sensor Card -->
+            <Border Grid.Column="0" Margin="0,0,10,0" 
+                    Background="#1E1E1E" BorderBrush="#333333" BorderThickness="1.5" CornerRadius="12" Padding="20">
+                <Grid RowDefinitions="Auto, *, Auto, Auto">
+                    
+                    <!-- Header -->
+                    <Grid Grid.Row="0" ColumnDefinitions="Auto, *, Auto">
+                        <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                            <PathIcon Data="M15,13V5A3,3 0 0,0 12,2A3,3 0 0,0 9,5V13A5,5 0 0,0 7,17A5,5 0 0,0 12,22A5,5 0 0,0 17,17A5,5 0 0,0 15,13M12,4A1,1 0 0,1 13,5V8H11V5A1,1 0 0,1 12,4Z" 
+                                      Foreground="#F59E0B" Width="20" Height="20"/>
+                            <TextBlock Text="Thermal Sensor" FontSize="16" FontWeight="SemiBold" Foreground="White" VerticalAlignment="Center"/>
+                        </StackPanel>
+
+                        <!-- Status LED Indicator -->
+                        <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                            <TextBlock Text="{Binding ThermalStatusText}" FontSize="11" Foreground="{Binding ThermalStatusColor}" FontWeight="Bold" VerticalAlignment="Center"/>
+                            <Ellipse Width="10" Height="10" Fill="{Binding ThermalStatusColor}" />
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- Main Value & Usage Display -->
+                    <Grid Grid.Row="1" ColumnDefinitions="*, 120" Margin="0,15">
+                        <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{Binding ThermalValue}" FontSize="48" FontWeight="Bold" Foreground="White"/>
+                                <TextBlock Text="{Binding ThermalUnit}" FontSize="18" FontWeight="SemiBold" Foreground="#888888" VerticalAlignment="Bottom" Margin="4,0,0,10"/>
+                            </StackPanel>
+                            <TextBlock Text="Limit: 1000 °C" FontSize="11" Foreground="#666666" Margin="2,0,0,0"/>
+                        </StackPanel>
+                        
+                        <!-- Usage Percentage UI -->
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Right" Spacing="4">
+                            <TextBlock Text="Usage Level" FontSize="11" Foreground="#888888" HorizontalAlignment="Right"/>
+                            <TextBlock Text="{Binding ThermalUsageText}" FontSize="24" FontWeight="Bold" Foreground="{Binding ThermalRangeColor}" HorizontalAlignment="Right"/>
+                            <ProgressBar Value="{Binding ThermalUsagePercent}" Minimum="0" Maximum="100" Height="5" Width="100" Background="#262626" Foreground="{Binding ThermalRangeColor}" CornerRadius="3" HorizontalAlignment="Right"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- Real-time Graph Box -->
+                    <Border Grid.Row="2" Height="130" Background="#141414" BorderBrush="#2A2A2A" BorderThickness="1" CornerRadius="8" ClipToBounds="True" Margin="0,5,0,0">
+                        <Grid>
+                            <!-- Gridlines Background -->
+                            <Canvas Opacity="0.05">
+                                <Line StartPoint="0,32.5" EndPoint="500,32.5" Stroke="White" StrokeThickness="1"/>
+                                <Line StartPoint="0,65" EndPoint="500,65" Stroke="White" StrokeThickness="1"/>
+                                <Line StartPoint="0,97.5" EndPoint="500,97.5" Stroke="White" StrokeThickness="1"/>
+                            </Canvas>
+                            
+                            <!-- Graph Area Path -->
+                            <Path Data="{Binding ThermalGraphArea}" Stretch="Fill" Opacity="0.15">
+                                <Path.Fill>
+                                    <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                                        <GradientStop Color="{Binding ThermalRangeColor}" Offset="0.0"/>
+                                        <GradientStop Color="Transparent" Offset="1.0"/>
+                                    </LinearGradientBrush>
+                                </Path.Fill>
+                            </Path>
+                            
+                            <!-- Graph Line Path -->
+                            <Path Data="{Binding ThermalGraphLine}" Stroke="{Binding ThermalRangeColor}" StrokeThickness="2" Stretch="Fill"/>
+                        </Grid>
+                    </Border>
+                    
+                    <TextBlock Grid.Row="3" Text="Real-time Thermal Trend (30s history)" FontSize="10" Foreground="#555555" HorizontalAlignment="Center" Margin="0,5,0,0"/>
+                </Grid>
+            </Border>
+
+            <!-- B. Vibration Sensor Card -->
+            <Border Grid.Column="1" Margin="10,0,0,0" 
+                    Background="#1E1E1E" BorderBrush="#333333" BorderThickness="1.5" CornerRadius="12" Padding="20">
+                <Grid RowDefinitions="Auto, *, Auto, Auto">
+                    
+                    <!-- Header -->
+                    <Grid Grid.Row="0" ColumnDefinitions="Auto, *, Auto">
+                        <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                            <PathIcon Data="M3,13H5.5L7,9L10,17L13,5L16,15L17.5,11H21" 
+                                      Foreground="#3B82F6" Width="20" Height="20"/>
+                            <TextBlock Text="Vibration Sensor" FontSize="16" FontWeight="SemiBold" Foreground="White" VerticalAlignment="Center"/>
+                        </StackPanel>
+
+                        <!-- Status LED Indicator -->
+                        <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                            <TextBlock Text="{Binding VibrationStatusText}" FontSize="11" Foreground="{Binding VibrationStatusColor}" FontWeight="Bold" VerticalAlignment="Center"/>
+                            <Ellipse Width="10" Height="10" Fill="{Binding VibrationStatusColor}" />
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- Main Value & Usage Display -->
+                    <Grid Grid.Row="1" ColumnDefinitions="*, 120" Margin="0,15">
+                        <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{Binding VibrationValue}" FontSize="48" FontWeight="Bold" Foreground="White"/>
+                                <TextBlock Text="{Binding VibrationUnit}" FontSize="18" FontWeight="SemiBold" Foreground="#888888" VerticalAlignment="Bottom" Margin="4,0,0,10"/>
+                            </StackPanel>
+                            <TextBlock Text="Limit: 200 mm/s" FontSize="11" Foreground="#666666" Margin="2,0,0,0"/>
+                        </StackPanel>
+                        
+                        <!-- Usage Percentage UI -->
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Right" Spacing="4">
+                            <TextBlock Text="Usage Level" FontSize="11" Foreground="#888888" HorizontalAlignment="Right"/>
+                            <TextBlock Text="{Binding VibrationUsageText}" FontSize="24" FontWeight="Bold" Foreground="{Binding VibrationRangeColor}" HorizontalAlignment="Right"/>
+                            <ProgressBar Value="{Binding VibrationUsagePercent}" Minimum="0" Maximum="100" Height="5" Width="100" Background="#262626" Foreground="{Binding VibrationRangeColor}" CornerRadius="3" HorizontalAlignment="Right"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- Real-time Graph Box -->
+                    <Border Grid.Row="2" Height="130" Background="#141414" BorderBrush="#2A2A2A" BorderThickness="1" CornerRadius="8" ClipToBounds="True" Margin="0,5,0,0">
+                        <Grid>
+                            <!-- Gridlines Background -->
+                            <Canvas Opacity="0.05">
+                                <Line StartPoint="0,32.5" EndPoint="500,32.5" Stroke="White" StrokeThickness="1"/>
+                                <Line StartPoint="0,65" EndPoint="500,65" Stroke="White" StrokeThickness="1"/>
+                                <Line StartPoint="0,97.5" EndPoint="500,97.5" Stroke="White" StrokeThickness="1"/>
+                            </Canvas>
+                            
+                            <!-- Graph Area Path -->
+                            <Path Data="{Binding VibrationGraphArea}" Stretch="Fill" Opacity="0.15">
+                                <Path.Fill>
+                                    <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                                        <GradientStop Color="{Binding VibrationRangeColor}" Offset="0.0"/>
+                                        <GradientStop Color="Transparent" Offset="1.0"/>
+                                    </LinearGradientBrush>
+                                </Path.Fill>
+                            </Path>
+                            
+                            <!-- Graph Line Path -->
+                            <Path Data="{Binding VibrationGraphLine}" Stroke="{Binding VibrationRangeColor}" StrokeThickness="2" Stretch="Fill"/>
+                        </Grid>
+                    </Border>
+                    
+                    <TextBlock Grid.Row="3" Text="Real-time Vibration Trend (30s history)" FontSize="10" Foreground="#555555" HorizontalAlignment="Center" Margin="0,5,0,0"/>
+                </Grid>
+            </Border>
+
+        </Grid>
+    </Grid>
+</UserControl>

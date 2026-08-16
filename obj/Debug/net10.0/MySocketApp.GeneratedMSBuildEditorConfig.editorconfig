@@ -9,7 +9,7 @@ build_property.AvaloniaNameGeneratorAttachDevTools = true
 build_property.AvaloniaUseCompiledBindingsByDefault = true
 build_property.AvaloniaMainPackageVersion = 12.1.1
 build_property.AvaloniaPreviewerNetCoreToolPath = /home/chanaphat/.nuget/packages/avalonia/12.1.1/buildTransitive//../tools/net8.0/designer/Avalonia.Designer.HostApp.dll
-build_property.AvaloniaResourcePaths = /home/chanaphat/MySocketApp/Assets/avalonia-logo.ico,/home/chanaphat/MySocketApp/App.axaml,/home/chanaphat/MySocketApp/Styles/AppBaseStyle.axaml,/home/chanaphat/MySocketApp/Views/HomeView.axaml,/home/chanaphat/MySocketApp/Views/MainWindow.axaml,/home/chanaphat/MySocketApp/Views/ObjectDetectView.axaml,/home/chanaphat/MySocketApp/Views/SegmentationView.axaml
+build_property.AvaloniaResourcePaths = /home/chanaphat/MySocketApp/Assets/avalonia-logo.ico,/home/chanaphat/MySocketApp/App.axaml,/home/chanaphat/MySocketApp/Styles/AppBaseStyle.axaml,/home/chanaphat/MySocketApp/Views/HMIView.axaml,/home/chanaphat/MySocketApp/Views/HomeView.axaml,/home/chanaphat/MySocketApp/Views/MainWindow.axaml,/home/chanaphat/MySocketApp/Views/ObjectDetectView.axaml,/home/chanaphat/MySocketApp/Views/SegmentationView.axaml
 build_property.MvvmToolkitEnableINotifyPropertyChangingSupport = true
 build_property._MvvmToolkitIsUsingWindowsRuntimePack = false
 build_property.CsWinRTComponent = 
@@ -36,6 +36,9 @@ build_property.EnableCodeStyleSeverity =
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
 
 [/home/chanaphat/MySocketApp/Styles/AppBaseStyle.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
+[/home/chanaphat/MySocketApp/Views/HMIView.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
 
 [/home/chanaphat/MySocketApp/Views/HomeView.axaml]
