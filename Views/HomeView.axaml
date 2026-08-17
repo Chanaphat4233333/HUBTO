@@ -7,28 +7,28 @@
     <Grid RowDefinitions="Auto, Auto, *">
         <!-- Title -->
         <StackPanel Grid.Row="0" Margin="0,0,0,25">
-            <TextBlock Text="Welcome to Vision Studio" FontSize="32" FontWeight="Bold" Foreground="White" />
-            <TextBlock Text="Select a module from the sidebar to begin processing images or video feeds." FontSize="14" Foreground="#888888" Margin="0,8,0,0" />
+            <TextBlock Text="Welcome to HUBTO!" FontSize="32" FontWeight="Bold" Foreground="White" />
+            <TextBlock Text="Look at what I can do!" FontSize="14" Foreground="#888888" Margin="0,8,0,0" />
         </StackPanel>
         
         <!-- Feature Quick Stats -->
         <Grid Grid.Row="1" ColumnDefinitions="*, *, *" Margin="0,0,0,30">
             <Border Grid.Column="0" Background="#111111" BorderBrush="#333333" BorderThickness="1" CornerRadius="10" Padding="20" Margin="0,0,10,0">
                 <StackPanel Spacing="5">
-                    <TextBlock Text="PIPELINE STATUS" FontSize="11" Foreground="#888888" FontWeight="SemiBold" LetterSpacing="0.5" />
-                    <TextBlock Text="Idle" FontSize="20" FontWeight="Bold" Foreground="White" />
+                    <TextBlock Text="graduated at" FontSize="11" Foreground="#888888" FontWeight="SemiBold" LetterSpacing="0.5" />
+                    <TextBlock Text="Khon Kaen University" FontSize="20" FontWeight="Bold" Foreground="White" />
                 </StackPanel>
             </Border>
             <Border Grid.Column="1" Background="#111111" BorderBrush="#333333" BorderThickness="1" CornerRadius="10" Padding="20" Margin="10,0,10,0">
                 <StackPanel Spacing="5">
-                    <TextBlock Text="DETECTED OBJECTS" FontSize="11" Foreground="#888888" FontWeight="SemiBold" LetterSpacing="0.5" />
-                    <TextBlock Text="0 total" FontSize="20" FontWeight="Bold" Foreground="White" />
+                    <TextBlock Text="Faculty of Automation Robotic and AI" FontSize="11" Foreground="#888888" FontWeight="SemiBold" LetterSpacing="0.5" />
+                    <TextBlock Text="Engineering" FontSize="20" FontWeight="Bold" Foreground="White" />
                 </StackPanel>
             </Border>
             <Border Grid.Column="2" Background="#111111" BorderBrush="#333333" BorderThickness="1" CornerRadius="10" Padding="20" Margin="10,0,0,0">
                 <StackPanel Spacing="5">
-                    <TextBlock Text="ACCELERATION" FontSize="11" Foreground="#888888" FontWeight="SemiBold" LetterSpacing="0.5" />
-                    <TextBlock Text="GPU (CUDA)" FontSize="20" FontWeight="Bold" Foreground="White" />
+                    <TextBlock Text="Age" FontSize="11" Foreground="#888888" FontWeight="SemiBold" LetterSpacing="0.5" />
+                    <TextBlock Text="23 Years Old" FontSize="20" FontWeight="Bold" Foreground="White" />
                 </StackPanel>
             </Border>
         </Grid>

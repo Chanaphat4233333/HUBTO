@@ -83,7 +83,7 @@
                 </StackPanel>
 
                 <!-- Navigation Menu -->
-                <StackPanel Grid.Row="1" Spacing="5" VerticalAlignment="Top">
+                <StackPanel Grid.Row="1" Spacing="5" VerticalAlignment="Top" IsEnabled="{Binding IsAuthorized}">
                     <Button Classes="MenuButton" 
                             Command="{Binding NavigateCommand}" 
                             CommandParameter="Home">
@@ -113,9 +113,9 @@
         CommandParameter="HMI">
     <StackPanel Orientation="Horizontal" Spacing="12">
         <PathIcon Data="M19,3H5C3.89,3 3,3.89 3,5V15A2,2 0 0,0 5,17H10V19H8V21H16V19H14V17H19A2,2 0 0,0 21,15V5C21,3.89 20.1,3 19,3M19,15H5V5H19V15M7,10H11V13H7V10M13,7H17V10H13V7M13,11H17V13H13V11M7,7H11V9H7V7Z" 
-                  Width="18" 
-                  Height="18" 
-                  Foreground="#333333" />
+                   Width="18" 
+                   Height="18" 
+                   Foreground="#333333" />
         <TextBlock Text="HMI" VerticalAlignment="Center" />
     </StackPanel>
 </Button>
@@ -133,6 +133,7 @@
         <!-- Right Side: Display Area (82% width) -->
         <Border Grid.Column="1" Background="#000000" Padding="40">
             <Grid>
+                <views:AuthView IsVisible="{Binding IsAuthVisible}" />
                 <views:HomeView IsVisible="{Binding IsHomeVisible}" />
                 <views:ObjectDetectView IsVisible="{Binding IsObjectDetectVisible}" />
                 <views:SegmentationView IsVisible="{Binding IsSegmentationVisible}" />
