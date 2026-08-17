@@ -245,18 +245,38 @@ namespace MySocketApp.Views
                 double confidencePercent = confidence * 100.0;
                 ResultConfidence.Text = $"{confidencePercent:F2}%";
 
-                // Allow interaction and navigate to Home page
+                // Show welcome overlay and start 5-second countdown
+                string nameFace = msg.name_face ?? "Guest";
+                WelcomeSubtext.Text = $"Welcome, {nameFace}!";
+                WelcomeOverlay.IsVisible = true;
+
+                _welcomeCts?.Cancel();
+                _welcomeCts = new CancellationTokenSource();
+                var token = _welcomeCts.Token;
+
                 Task.Run(async () =>
                 {
-                    await Task.Delay(1500);
-                    Dispatcher.UIThread.Post(() =>
+                    try
                     {
-                        if (DataContext is MainViewModel mainVm)
+                        for (int i = 5; i > 0; i--)
                         {
-                            mainVm.IsAuthorized = true;
-                            mainVm.NavigateCommand.Execute("Home");
+                            int remaining = i;
+                            Dispatcher.UIThread.Post(() =>
+                            {
+                                CountdownText.Text = $"Entering dashboard in {remaining} second{(remaining > 1 ? "s" : "")}...";
+                            });
+                            await Task.Delay(1000, token);
                         }
-                    });
+
+                        Dispatcher.UIThread.Post(() =>
+                        {
+                            ProceedToDashboard();
+                        });
+                    }
+                    catch (TaskCanceledException)
+                    {
+                        // Cancelled when user clicked OK
+                    }
                 });
             }
             else if (msg.state == "failed")
@@ -273,6 +293,24 @@ namespace MySocketApp.Views
                 double confidence = msg.confidence_score ?? 0.0;
                 double confidencePercent = confidence * 100.0;
                 ResultConfidence.Text = $"{confidencePercent:F2}%";
+            }
+        }
+
+        private CancellationTokenSource? _welcomeCts;
+
+        public void OnWelcomeOkClicked(object? sender, RoutedEventArgs e)
+        {
+            _welcomeCts?.Cancel();
+            ProceedToDashboard();
+        }
+
+        private void ProceedToDashboard()
+        {
+            WelcomeOverlay.IsVisible = false;
+            if (DataContext is MainViewModel mainVm)
+            {
+                mainVm.IsAuthorized = true;
+                mainVm.NavigateCommand.Execute("Home");
             }
         }
 

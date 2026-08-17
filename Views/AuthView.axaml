@@ -4,111 +4,147 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="600"
              x:Class="MySocketApp.Views.AuthView">
-    <Grid RowDefinitions="Auto, *, Auto" Margin="10">
-        <!-- Top Title Panel -->
-        <Border Grid.Row="0" Background="#111111" BorderBrush="#222222" BorderThickness="1" CornerRadius="8" Padding="15,10" Margin="0,0,0,15">
-            <Grid ColumnDefinitions="*, Auto, Auto">
-                <StackPanel Grid.Column="0" Spacing="2">
-                    <TextBlock Text="BIOMETRIC SECURE AUTHORIZATION" FontSize="14" FontWeight="Bold" Foreground="#9CA3AF" LetterSpacing="1" />
-                    <TextBlock Name="SubtitleText" Text="Please position your face in the camera area to begin liveness verification." FontSize="12" Foreground="#6B7280" />
-                </StackPanel>
-                
-                <!-- Reconnect Button -->
-                <Button Grid.Column="1" Name="ReconnectBtn" Content="Reconnect" Background="#2A2A2A" Foreground="White" BorderBrush="#3A3A3A" BorderThickness="1" CornerRadius="4" Padding="10,5" Margin="0,0,10,0" VerticalAlignment="Center" Click="OnReconnectClicked" FontSize="11" FontWeight="SemiBold"/>
-
-                <Border Grid.Column="2" Name="StatusBadge" Background="#EF4444" CornerRadius="4" Padding="8,4" VerticalAlignment="Center">
-                    <TextBlock Name="StatusBadgeText" Text="LOCKED" FontSize="10" FontWeight="Bold" Foreground="White" LetterSpacing="1"/>
-                </Border>
-            </Grid>
-        </Border>
-
-        <!-- Main Body: Split Camera and Steps -->
-        <Grid Grid.Row="1" ColumnDefinitions="*, 300" Margin="0,0,0,15">
-            <!-- Left Side: Camera Box -->
-            <Border Grid.Column="0" Name="CameraBorder" BorderThickness="4" BorderBrush="#EF4444" CornerRadius="12" Background="#111111" ClipToBounds="True" Margin="0,0,15,0">
-                <Grid>
-                    <!-- Main Video Stream -->
-                    <Image Name="CameraImage" Stretch="UniformToFill" HorizontalAlignment="Center" VerticalAlignment="Center" />
+    <Grid>
+        <!-- Main Body Grid -->
+        <Grid RowDefinitions="Auto, *, Auto" Margin="10">
+            <!-- Top Title Panel -->
+            <Border Grid.Row="0" Background="#111111" BorderBrush="#222222" BorderThickness="1" CornerRadius="8" Padding="15,10" Margin="0,0,0,15">
+                <Grid ColumnDefinitions="*, Auto, Auto">
+                    <StackPanel Grid.Column="0" Spacing="2">
+                        <TextBlock Name="TitleText" Text="BIOMETRIC SECURE AUTHORIZATION" FontSize="14" FontWeight="Bold" Foreground="#9CA3AF" LetterSpacing="1" />
+                        <TextBlock Name="SubtitleText" Text="Please position your face in the camera area to begin liveness verification." FontSize="12" Foreground="#6B7280" />
+                    </StackPanel>
                     
-                    <!-- Overlay Grid / Loading indicator when no frame -->
-                    <Grid Name="CameraPlaceholder" Background="#1A1A1A" IsVisible="True">
-                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="15">
-                            <PathIcon Data="M12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22A10,10 0 0,1 2,12A10,10 0 0,1 12,2M11,7H13V13H11V7M11,15H13V17H11V15Z" 
-                                      Width="48" Height="48" Foreground="#4B5563" />
-                            <TextBlock Text="Initializing camera feed..." FontSize="13" Foreground="#9CA3AF" HorizontalAlignment="Center" />
-                        </StackPanel>
-                    </Grid>
-
-                    <!-- Scanning Lines Overlay -->
-                    <Border BorderBrush="#10B981" BorderThickness="0,1,0,0" Height="2" VerticalAlignment="Top" Opacity="0.3" IsVisible="False"/>
+                    <!-- Reconnect Button -->
+                    <Button Grid.Column="1" Name="ReconnectBtn" Content="Reconnect" Background="#2A2A2A" Foreground="White" BorderBrush="#3A3A3A" BorderThickness="1" CornerRadius="4" Padding="10,5" Margin="0,0,10,0" VerticalAlignment="Center" Click="OnReconnectClicked" FontSize="11" FontWeight="SemiBold"/>
+    
+                    <Border Grid.Column="2" Name="StatusBadge" Background="#EF4444" CornerRadius="4" Padding="8,4" VerticalAlignment="Center">
+                        <TextBlock Name="StatusBadgeText" Text="LOCKED" FontSize="10" FontWeight="Bold" Foreground="White" LetterSpacing="1"/>
+                    </Border>
                 </Grid>
             </Border>
-
-            <!-- Right Side: Checklists & Status Panel -->
-            <Grid Grid.Column="1" RowDefinitions="*, Auto">
-                <!-- Checklist Panel -->
-                <Border Grid.Row="0" Background="#111111" BorderBrush="#222222" BorderThickness="1" CornerRadius="10" Padding="20">
-                    <StackPanel Spacing="20">
-                        <TextBlock Text="Verification Progress" FontSize="16" FontWeight="SemiBold" Foreground="White" Margin="0,0,0,10" />
-
-                        <!-- Step 1: Liveness -->
-                        <Grid ColumnDefinitions="Auto, *" Margin="0,5">
-                            <Border Grid.Column="0" Name="Step1StatusIcon" Width="24" Height="24" CornerRadius="12" Background="#1F2937" HorizontalAlignment="Center" VerticalAlignment="Center">
-                                <TextBlock Name="Step1IconText" Text="1" FontSize="11" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                            </Border>
-                            <StackPanel Grid.Column="1" Margin="12,0,0,0" Spacing="2">
-                                <TextBlock Name="Step1Title" Text="Liveness Detection" FontSize="13" FontWeight="SemiBold" Foreground="White" />
-                                <TextBlock Name="Step1Detail" Text="Blink 3 times (0 / 3 detected)" FontSize="11" Foreground="#9CA3AF" />
+    
+            <!-- Main Body: Split Camera and Steps -->
+            <Grid Grid.Row="1" ColumnDefinitions="*, 300" Margin="0,0,0,15">
+                <!-- Left Side: Camera Box -->
+                <Border Grid.Column="0" Name="CameraBorder" BorderThickness="4" BorderBrush="#EF4444" CornerRadius="12" Background="#111111" ClipToBounds="True" Margin="0,0,15,0">
+                    <Grid>
+                        <!-- Main Video Stream -->
+                        <Image Name="CameraImage" Stretch="UniformToFill" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        
+                        <!-- Overlay Grid / Loading indicator when no frame -->
+                        <Grid Name="CameraPlaceholder" Background="#1A1A1A" IsVisible="True">
+                            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="15">
+                                <PathIcon Data="M12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22A10,10 0 0,1 2,12A10,10 0 0,1 12,2M11,7H13V13H11V7M11,15H13V17H11V15Z" 
+                                          Width="48" Height="48" Foreground="#4B5563" />
+                                <TextBlock Text="Initializing camera feed..." FontSize="13" Foreground="#9CA3AF" HorizontalAlignment="Center" />
                             </StackPanel>
                         </Grid>
-
-                        <!-- Step 2: Delay/Countdown -->
-                        <Grid ColumnDefinitions="Auto, *" Margin="0,5" Name="Step2Grid" Opacity="0.5">
-                            <Border Grid.Column="0" Name="Step2StatusIcon" Width="24" Height="24" CornerRadius="12" Background="#1F2937" HorizontalAlignment="Center" VerticalAlignment="Center">
-                                <TextBlock Name="Step2IconText" Text="2" FontSize="11" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                            </Border>
-                            <StackPanel Grid.Column="1" Margin="12,0,0,0" Spacing="2">
-                                <TextBlock Name="Step2Title" Text="Countdown Delay" FontSize="13" FontWeight="SemiBold" Foreground="#9CA3AF" />
-                                <TextBlock Name="Step2Detail" Text="Waiting 3 seconds..." FontSize="11" Foreground="#6B7280" />
-                            </StackPanel>
-                        </Grid>
-
-                        <!-- Step 3: Face Recognition -->
-                        <Grid ColumnDefinitions="Auto, *" Margin="0,5" Name="Step3Grid" Opacity="0.5">
-                            <Border Grid.Column="0" Name="Step3StatusIcon" Width="24" Height="24" CornerRadius="12" Background="#1F2937" HorizontalAlignment="Center" VerticalAlignment="Center">
-                                <TextBlock Name="Step3IconText" Text="3" FontSize="11" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                            </Border>
-                            <StackPanel Grid.Column="1" Margin="12,0,0,0" Spacing="2">
-                                <TextBlock Name="Step3Title" Text="Face Recognition" FontSize="13" FontWeight="SemiBold" Foreground="#9CA3AF" />
-                                <TextBlock Name="Step3Detail" Text="Comparing face with database" FontSize="11" Foreground="#6B7280" />
-                            </StackPanel>
-                        </Grid>
-                    </StackPanel>
+    
+                        <!-- Scanning Lines Overlay -->
+                        <Border BorderBrush="#10B981" BorderThickness="0,1,0,0" Height="2" VerticalAlignment="Top" Opacity="0.3" IsVisible="False"/>
+                    </Grid>
                 </Border>
-
-                <!-- Results Output Card -->
-                <Border Grid.Row="1" Background="#111111" BorderBrush="#222222" BorderThickness="1" CornerRadius="10" Padding="15" Margin="0,15,0,0">
-                    <StackPanel Spacing="10">
-                        <TextBlock Text="Identity Result" FontSize="12" FontWeight="Bold" Foreground="#9CA3AF" LetterSpacing="0.5" />
-                        <Grid ColumnDefinitions="*, *" RowDefinitions="Auto, Auto">
-                            <TextBlock Grid.Column="0" Grid.Row="0" Text="Name:" FontSize="13" Foreground="#6B7280" />
-                            <TextBlock Grid.Column="1" Grid.Row="0" Name="ResultName" Text="-" FontSize="13" FontWeight="Bold" Foreground="White" HorizontalAlignment="Right" />
-
-                            <TextBlock Grid.Column="0" Grid.Row="1" Text="Confidence:" FontSize="13" Foreground="#6B7280" Margin="0,5,0,0" />
-                            <TextBlock Grid.Column="1" Grid.Row="1" Name="ResultConfidence" Text="-" FontSize="13" FontWeight="Bold" Foreground="White" HorizontalAlignment="Right" Margin="0,5,0,0" />
-                        </Grid>
-                    </StackPanel>
-                </Border>
+    
+                <!-- Right Side: Checklists & Status Panel -->
+                <Grid Grid.Column="1" RowDefinitions="*, Auto">
+                    <!-- Checklist Panel -->
+                    <Border Grid.Row="0" Background="#111111" BorderBrush="#222222" BorderThickness="1" CornerRadius="10" Padding="20">
+                        <StackPanel Spacing="20">
+                            <TextBlock Text="Verification Progress" FontSize="16" FontWeight="SemiBold" Foreground="White" Margin="0,0,0,10" />
+    
+                            <!-- Step 1: Liveness -->
+                            <Grid ColumnDefinitions="Auto, *" Margin="0,5">
+                                <Border Grid.Column="0" Name="Step1StatusIcon" Width="24" Height="24" CornerRadius="12" Background="#1F2937" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                    <TextBlock Name="Step1IconText" Text="1" FontSize="11" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <StackPanel Grid.Column="1" Margin="12,0,0,0" Spacing="2">
+                                    <TextBlock Name="Step1Title" Text="Liveness Detection" FontSize="13" FontWeight="SemiBold" Foreground="White" />
+                                    <TextBlock Name="Step1Detail" Text="Blink 3 times (0 / 3 detected)" FontSize="11" Foreground="#9CA3AF" />
+                                </StackPanel>
+                            </Grid>
+    
+                            <!-- Step 2: Delay/Countdown -->
+                            <Grid ColumnDefinitions="Auto, *" Margin="0,5" Name="Step2Grid" Opacity="0.5">
+                                <Border Grid.Column="0" Name="Step2StatusIcon" Width="24" Height="24" CornerRadius="12" Background="#1F2937" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                    <TextBlock Name="Step2IconText" Text="2" FontSize="11" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <StackPanel Grid.Column="1" Margin="12,0,0,0" Spacing="2">
+                                    <TextBlock Name="Step2Title" Text="Countdown Delay" FontSize="13" FontWeight="SemiBold" Foreground="#9CA3AF" />
+                                    <TextBlock Name="Step2Detail" Text="Waiting 3 seconds..." FontSize="11" Foreground="#6B7280" />
+                                </StackPanel>
+                            </Grid>
+    
+                            <!-- Step 3: Face Recognition -->
+                            <Grid ColumnDefinitions="Auto, *" Margin="0,5" Name="Step3Grid" Opacity="0.5">
+                                <Border Grid.Column="0" Name="Step3StatusIcon" Width="24" Height="24" CornerRadius="12" Background="#1F2937" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                    <TextBlock Name="Step3IconText" Text="3" FontSize="11" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <StackPanel Grid.Column="1" Margin="12,0,0,0" Spacing="2">
+                                    <TextBlock Name="Step3Title" Text="Face Recognition" FontSize="13" FontWeight="SemiBold" Foreground="#9CA3AF" />
+                                    <TextBlock Name="Step3Detail" Text="Comparing face with database" FontSize="11" Foreground="#6B7280" />
+                                </StackPanel>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+    
+                    <!-- Results Output Card -->
+                    <Border Grid.Row="1" Background="#111111" BorderBrush="#222222" BorderThickness="1" CornerRadius="10" Padding="15" Margin="0,15,0,0">
+                        <StackPanel Spacing="10">
+                            <TextBlock Text="Identity Result" FontSize="12" FontWeight="Bold" Foreground="#9CA3AF" LetterSpacing="0.5" />
+                            <Grid ColumnDefinitions="*, *" RowDefinitions="Auto, Auto">
+                                <TextBlock Grid.Column="0" Grid.Row="0" Text="Name:" FontSize="13" Foreground="#6B7280" />
+                                <TextBlock Grid.Column="1" Grid.Row="0" Name="ResultName" Text="-" FontSize="13" FontWeight="Bold" Foreground="White" HorizontalAlignment="Right" />
+    
+                                <TextBlock Grid.Column="0" Grid.Row="1" Text="Confidence:" FontSize="13" Foreground="#6B7280" Margin="0,5,0,0" />
+                                <TextBlock Grid.Column="1" Grid.Row="1" Name="ResultConfidence" Text="-" FontSize="13" FontWeight="Bold" Foreground="White" HorizontalAlignment="Right" Margin="0,5,0,0" />
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                </Grid>
             </Grid>
+    
+            <!-- Bottom Warning/Information Alert -->
+            <Border Grid.Row="2" Background="#1A1F1C" BorderBrush="#064E3B" BorderThickness="1" CornerRadius="8" Padding="15,10">
+                <Grid ColumnDefinitions="Auto, *">
+                    <PathIcon Grid.Column="0" Data="M12,2C6.48,2 2,6.48 2,12C2,17.52 6.48,22 12,22C17.52,22 22,17.52 22,12C22,6.48 17.52,2 12,2M13,17H11V15H13V17M13,13H11V7H13V13Z" 
+                              Width="18" Height="18" Foreground="#34D399" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Column="1" Margin="10,0,0,0" Text="Please stand still. Do not look away from the camera until verification is complete." FontSize="11" Foreground="#A7F3D0" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                </Grid>
+            </Border>
         </Grid>
 
-        <!-- Bottom Warning/Information Alert -->
-        <Border Grid.Row="2" Background="#1A1F1C" BorderBrush="#064E3B" BorderThickness="1" CornerRadius="8" Padding="15,10">
-            <Grid ColumnDefinitions="Auto, *">
-                <PathIcon Grid.Column="0" Data="M12,2C6.48,2 2,6.48 2,12C2,17.52 6.48,22 12,22C17.52,22 22,17.52 22,12C22,6.48 17.52,2 12,2M13,17H11V15H13V17M13,13H11V7H13V13Z" 
-                          Width="18" Height="18" Foreground="#34D399" VerticalAlignment="Center"/>
-                <TextBlock Grid.Column="1" Margin="10,0,0,0" Text="Please stand still. Do not look away from the camera until verification is complete." FontSize="11" Foreground="#A7F3D0" VerticalAlignment="Center" TextWrapping="Wrap"/>
-            </Grid>
-        </Border>
+        <!-- Welcome Overlay Modal -->
+        <Grid Name="WelcomeOverlay" Background="#E0000000" IsVisible="False">
+            <Border Background="#1A1A1E" BorderBrush="#333339" BorderThickness="1.5" CornerRadius="12"
+                    Width="420" Height="240" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="25">
+                <Grid RowDefinitions="Auto, *, Auto">
+                    <!-- Icon / Title -->
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="10" HorizontalAlignment="Center">
+                        <PathIcon Data="M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22A10,10 0 0,1 2,12A10,10 0 0,1 12,2M12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4M11,16.5L7.5,13L8.91,11.59L11,13.67L15.09,9.58L16.5,11L11,16.5Z"
+                                  Width="28" Height="28" Foreground="#10B981" />
+                        <TextBlock Text="Authentication Success" FontSize="18" FontWeight="Bold" Foreground="White" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    
+                    <!-- Message & Timer -->
+                    <StackPanel Grid.Row="1" VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="10">
+                        <TextBlock Name="WelcomeSubtext" Text="Welcome, User!" FontSize="15" FontWeight="SemiBold" Foreground="#E5E7EB" HorizontalAlignment="Center" TextWrapping="Wrap" />
+                        <TextBlock Name="CountdownText" Text="Entering dashboard in 5 seconds..." FontSize="12" Foreground="#9CA3AF" HorizontalAlignment="Center" />
+                    </StackPanel>
+
+                    <!-- OK Button -->
+                    <Button Grid.Row="2" Name="WelcomeOkBtn" Content="OK" 
+                            Background="#10B981" Foreground="White" FontWeight="Bold" Padding="35,8"
+                            CornerRadius="6" HorizontalAlignment="Center" Click="OnWelcomeOkClicked">
+                        <Button.Styles>
+                            <Style Selector="Button:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+                                <Setter Property="Background" Value="#059669" />
+                                <Setter Property="TextBlock.Foreground" Value="White" />
+                            </Style>
+                        </Button.Styles>
+                    </Button>
+                </Grid>
+            </Border>
+        </Grid>
     </Grid>
 </UserControl>
