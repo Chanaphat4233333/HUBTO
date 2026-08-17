@@ -4,125 +4,106 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="500"
              x:Class="MySocketApp.Views.HomeView">
-    <Grid>
-        <!-- Main Layout Grid -->
-        <Grid RowDefinitions="Auto, Auto, *">
-            <!-- Title -->
-            <StackPanel Grid.Row="0" Margin="0,0,0,25">
-                <TextBlock Text="Welcome to HUBTO!" FontSize="32" FontWeight="Bold" Foreground="White" />
-                <TextBlock Text="Look at what I can do!" FontSize="14" Foreground="#888888" Margin="0,8,0,0" />
-            </StackPanel>
-            
-            <!-- Feature Quick Stats -->
-            <Grid Grid.Row="1" ColumnDefinitions="*, *, *" Margin="0,0,0,30">
-                <Border Grid.Column="0" Background="#111111" BorderBrush="#333333" BorderThickness="1" CornerRadius="10" Padding="20" Margin="0,0,10,0">
-                    <StackPanel Spacing="5">
-                        <TextBlock Text="graduated at" FontSize="11" Foreground="#888888" FontWeight="SemiBold" LetterSpacing="0.5" />
-                        <TextBlock Text="Khon Kaen University" FontSize="20" FontWeight="Bold" Foreground="White" />
+    <!-- Main Layout Grid -->
+    <Grid RowDefinitions="Auto, Auto, *">
+        <!-- Title -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,25">
+            <TextBlock Text="Welcome to HUBTO!" FontSize="32" FontWeight="Bold" Foreground="White" />
+            <TextBlock Text="Look at what I can do!" FontSize="14" Foreground="#888888" Margin="0,8,0,0" />
+        </StackPanel>
+        
+        <!-- Feature Quick Stats -->
+        <Grid Grid.Row="1" ColumnDefinitions="*, *, *" Margin="0,0,0,30">
+            <Border Grid.Column="0" Background="#111111" BorderBrush="#333333" BorderThickness="1" CornerRadius="10" Padding="20" Margin="0,0,10,0">
+                <StackPanel Spacing="5">
+                    <TextBlock Text="graduated at" FontSize="11" Foreground="#888888" FontWeight="SemiBold" LetterSpacing="0.5" />
+                    <TextBlock Text="Khon Kaen University" FontSize="20" FontWeight="Bold" Foreground="White" />
+                </StackPanel>
+            </Border>
+            <Border Grid.Column="1" Background="#111111" BorderBrush="#333333" BorderThickness="1" CornerRadius="10" Padding="20" Margin="10,0,10,0">
+                <StackPanel Spacing="5">
+                    <TextBlock Text="Faculty of Automation Robotic and AI" FontSize="11" Foreground="#888888" FontWeight="SemiBold" LetterSpacing="0.5" />
+                    <TextBlock Text="Engineering" FontSize="20" FontWeight="Bold" Foreground="White" />
+                </StackPanel>
+            </Border>
+            <Border Grid.Column="2" Background="#111111" BorderBrush="#333333" BorderThickness="1" CornerRadius="10" Padding="20" Margin="10,0,0,0">
+                <StackPanel Spacing="5">
+                    <TextBlock Text="Age" FontSize="11" Foreground="#888888" FontWeight="SemiBold" LetterSpacing="0.5" />
+                    <TextBlock Text="23 Years Old" FontSize="20" FontWeight="Bold" Foreground="White" />
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Main Welcome Dashboard Card -->
+        <Border Grid.Row="2" Background="#111111" BorderBrush="#222222" BorderThickness="1" CornerRadius="12" Padding="25">
+            <Grid ColumnDefinitions="4.5*, 5.5*" RowDefinitions="*, Auto">
+                <!-- Left Column: Profile Card (Enlarged by 50%) -->
+                <StackPanel Grid.Column="0" Grid.Row="0" Spacing="15" Margin="0,0,20,0" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <Border CornerRadius="112.5" Width="225" Height="225" BorderBrush="#444444" BorderThickness="3" ClipToBounds="True" HorizontalAlignment="Center">
+                        <Image Source="avares://MySocketApp/Images/chanaphat.png" Width="225" Height="225" Stretch="UniformToFill" />
+                    </Border>
+                    <StackPanel Spacing="5" HorizontalAlignment="Center">
+                        <TextBlock Text="Chanaphat Kaewchaiya" FontSize="20" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" />
+                        <TextBlock Text="Automation Robotic &amp; AI Engineer" FontSize="12" Foreground="#888888" HorizontalAlignment="Center" />
                     </StackPanel>
-                </Border>
-                <Border Grid.Column="1" Background="#111111" BorderBrush="#333333" BorderThickness="1" CornerRadius="10" Padding="20" Margin="10,0,10,0">
-                    <StackPanel Spacing="5">
-                        <TextBlock Text="Faculty of Automation Robotic and AI" FontSize="11" Foreground="#888888" FontWeight="SemiBold" LetterSpacing="0.5" />
-                        <TextBlock Text="Engineering" FontSize="20" FontWeight="Bold" Foreground="White" />
-                    </StackPanel>
-                </Border>
-                <Border Grid.Column="2" Background="#111111" BorderBrush="#333333" BorderThickness="1" CornerRadius="10" Padding="20" Margin="10,0,0,0">
-                    <StackPanel Spacing="5">
-                        <TextBlock Text="Age" FontSize="11" Foreground="#888888" FontWeight="SemiBold" LetterSpacing="0.5" />
-                        <TextBlock Text="23 Years Old" FontSize="20" FontWeight="Bold" Foreground="White" />
-                    </StackPanel>
-                </Border>
+                </StackPanel>
+                
+                <!-- Right Column: Projects Card -->
+                <StackPanel Grid.Column="1" Grid.Row="0" Spacing="15" VerticalAlignment="Center">
+                    <TextBlock Text="My Projects" FontSize="18" FontWeight="SemiBold" Foreground="White" Margin="0,0,0,5" />
+                    <Grid ColumnDefinitions="*, *, *">
+                        <!-- Golang Project -->
+                        <Button Grid.Column="0" Click="OnGoClicked" Margin="0,0,5,0" HorizontalAlignment="Stretch" Background="#1C1C1E" BorderBrush="#2C2C2E" BorderThickness="1" CornerRadius="8" Padding="10">
+                            <Button.Styles>
+                                <Style Selector="Button:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+                                    <Setter Property="Background" Value="#2C2C2E" />
+                                    <Setter Property="BorderBrush" Value="#007ACC" />
+                                </Style>
+                            </Button.Styles>
+                            <StackPanel Spacing="8" HorizontalAlignment="Center">
+                                <Image Source="avares://MySocketApp/Images/Go.png" Width="48" Height="48" Stretch="Uniform" />
+                                <TextBlock Text="Golang" FontSize="12" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center"/>
+                                <TextBlock Text="E-KYC Platform" FontSize="9" Foreground="#888888" HorizontalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <!-- SharePoint Project -->
+                        <Button Grid.Column="1" Click="OnSharepointClicked" Margin="5,0,5,0" HorizontalAlignment="Stretch" Background="#1C1C1E" BorderBrush="#2C2C2E" BorderThickness="1" CornerRadius="8" Padding="10">
+                            <Button.Styles>
+                                <Style Selector="Button:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+                                    <Setter Property="Background" Value="#2C2C2E" />
+                                    <Setter Property="BorderBrush" Value="#007ACC" />
+                                </Style>
+                            </Button.Styles>
+                            <StackPanel Spacing="8" HorizontalAlignment="Center">
+                                <Image Source="avares://MySocketApp/Images/sharepoint.png" Width="48" Height="48" Stretch="Uniform" />
+                                <TextBlock Text="SharePoint" FontSize="12" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center"/>
+                                <TextBlock Text="Event Planner" FontSize="9" Foreground="#888888" HorizontalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <!-- PLC Project -->
+                        <Button Grid.Column="2" Click="OnPlcClicked" Margin="5,0,0,0" HorizontalAlignment="Stretch" Background="#1C1C1E" BorderBrush="#2C2C2E" BorderThickness="1" CornerRadius="8" Padding="10">
+                            <Button.Styles>
+                                <Style Selector="Button:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+                                    <Setter Property="Background" Value="#2C2C2E" />
+                                    <Setter Property="BorderBrush" Value="#007ACC" />
+                                </Style>
+                            </Button.Styles>
+                            <StackPanel Spacing="8" HorizontalAlignment="Center">
+                                <Border CornerRadius="4" ClipToBounds="True" Width="48" Height="48">
+                                    <Image Source="avares://MySocketApp/Images/plc.jpg" Stretch="UniformToFill" />
+                                </Border>
+                                <TextBlock Text="PLC" FontSize="12" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center"/>
+                                <TextBlock Text="HMI System" FontSize="9" Foreground="#888888" HorizontalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                    </Grid>
+                </StackPanel>
+
+                <!-- Footer Info -->
+                <TextBlock Grid.Row="1" Grid.ColumnSpan="2" Text="Created using Avalonia &amp; MVVM Pattern" FontSize="11" Foreground="#555555" HorizontalAlignment="Right" Margin="0,15,0,0" />
             </Grid>
-
-            <!-- Main Welcome Dashboard Card -->
-            <Border Grid.Row="2" Background="#111111" BorderBrush="#222222" BorderThickness="1" CornerRadius="12" Padding="25">
-                <Grid ColumnDefinitions="*, *" RowDefinitions="*, Auto">
-                    <!-- Left Column: Profile Card -->
-                    <StackPanel Grid.Column="0" Grid.Row="0" Spacing="15" Margin="0,0,20,0" HorizontalAlignment="Center" VerticalAlignment="Center">
-                        <Border CornerRadius="75" Width="150" Height="150" BorderBrush="#444444" BorderThickness="3" ClipToBounds="True" HorizontalAlignment="Center">
-                            <Image Source="avares://MySocketApp/Images/chanaphat.png" Width="150" Height="150" Stretch="UniformToFill" />
-                        </Border>
-                        <StackPanel Spacing="5" HorizontalAlignment="Center">
-                            <TextBlock Text="Chanaphat Kaewchaiya" FontSize="20" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" />
-                            <TextBlock Text="Automation Robotic &amp; AI Engineer" FontSize="12" Foreground="#888888" HorizontalAlignment="Center" />
-                        </StackPanel>
-                    </StackPanel>
-                    
-                    <!-- Right Column: Projects Card -->
-                    <StackPanel Grid.Column="1" Grid.Row="0" Spacing="15" VerticalAlignment="Center">
-                        <TextBlock Text="My Projects" FontSize="18" FontWeight="SemiBold" Foreground="White" Margin="0,0,0,5" />
-                        <Grid ColumnDefinitions="*, *, *">
-                            <!-- Golang Project -->
-                            <Button Grid.Column="0" Click="OnGoClicked" Margin="0,0,5,0" HorizontalAlignment="Stretch" Background="#1C1C1E" BorderBrush="#2C2C2E" BorderThickness="1" CornerRadius="8" Padding="10">
-                                <Button.Styles>
-                                    <Style Selector="Button:pointerover /template/ ContentPresenter#PART_ContentPresenter">
-                                        <Setter Property="Background" Value="#2C2C2E" />
-                                        <Setter Property="BorderBrush" Value="#007ACC" />
-                                    </Style>
-                                </Button.Styles>
-                                <StackPanel Spacing="8" HorizontalAlignment="Center">
-                                    <Image Source="avares://MySocketApp/Images/Go.png" Width="48" Height="48" Stretch="Uniform" />
-                                    <TextBlock Text="Golang" FontSize="12" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center"/>
-                                    <TextBlock Text="E-KYC Platform" FontSize="9" Foreground="#888888" HorizontalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center"/>
-                                </StackPanel>
-                            </Button>
-
-                            <!-- SharePoint Project -->
-                            <Button Grid.Column="1" Click="OnSharepointClicked" Margin="5,0,5,0" HorizontalAlignment="Stretch" Background="#1C1C1E" BorderBrush="#2C2C2E" BorderThickness="1" CornerRadius="8" Padding="10">
-                                <Button.Styles>
-                                    <Style Selector="Button:pointerover /template/ ContentPresenter#PART_ContentPresenter">
-                                        <Setter Property="Background" Value="#2C2C2E" />
-                                        <Setter Property="BorderBrush" Value="#007ACC" />
-                                    </Style>
-                                </Button.Styles>
-                                <StackPanel Spacing="8" HorizontalAlignment="Center">
-                                    <Image Source="avares://MySocketApp/Images/sharepoint.png" Width="48" Height="48" Stretch="Uniform" />
-                                    <TextBlock Text="SharePoint" FontSize="12" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center"/>
-                                    <TextBlock Text="Event Planner" FontSize="9" Foreground="#888888" HorizontalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center"/>
-                                </StackPanel>
-                            </Button>
-
-                            <!-- PLC Project -->
-                            <Button Grid.Column="2" Click="OnPlcClicked" Margin="5,0,0,0" HorizontalAlignment="Stretch" Background="#1C1C1E" BorderBrush="#2C2C2E" BorderThickness="1" CornerRadius="8" Padding="10">
-                                <Button.Styles>
-                                    <Style Selector="Button:pointerover /template/ ContentPresenter#PART_ContentPresenter">
-                                        <Setter Property="Background" Value="#2C2C2E" />
-                                        <Setter Property="BorderBrush" Value="#007ACC" />
-                                    </Style>
-                                </Button.Styles>
-                                <StackPanel Spacing="8" HorizontalAlignment="Center">
-                                    <Border CornerRadius="4" ClipToBounds="True" Width="48" Height="48">
-                                        <Image Source="avares://MySocketApp/Images/plc.jpg" Stretch="UniformToFill" />
-                                    </Border>
-                                    <TextBlock Text="PLC" FontSize="12" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center"/>
-                                    <TextBlock Text="HMI System" FontSize="9" Foreground="#888888" HorizontalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center"/>
-                                </StackPanel>
-                            </Button>
-                        </Grid>
-                    </StackPanel>
-
-                    <!-- Footer Info -->
-                    <TextBlock Grid.Row="1" Grid.ColumnSpan="2" Text="Created using Avalonia &amp; MVVM Pattern" FontSize="11" Foreground="#555555" HorizontalAlignment="Right" Margin="0,15,0,0" />
-                </Grid>
-            </Border>
-        </Grid>
-
-        <!-- Expanded Image Overlay Panel (hidden by default) -->
-        <Grid Name="ImageOverlayPanel" Background="#E5000000" IsVisible="False" PointerPressed="OnOverlayBackgroundPressed">
-            <Border Margin="40" Background="#111111" BorderBrush="#333333" BorderThickness="1.5" CornerRadius="8" Padding="15" HorizontalAlignment="Center" VerticalAlignment="Center">
-                <Grid RowDefinitions="*, Auto">
-                    <Image Name="ExpandedImage" Source="avares://MySocketApp/Images/plc_project.png" Stretch="Uniform" MaxHeight="550" MaxWidth="800" />
-                    <Button Grid.Row="1" Content="Close" HorizontalAlignment="Center" Margin="0,15,0,0" Padding="30,8" Background="#EF4444" Foreground="White" FontWeight="SemiBold" CornerRadius="4" Click="OnCloseOverlayClicked">
-                        <Button.Styles>
-                            <Style Selector="Button:pointerover /template/ ContentPresenter#PART_ContentPresenter">
-                                <Setter Property="Background" Value="#DC2626" />
-                                <Setter Property="TextBlock.Foreground" Value="White" />
-                            </Style>
-                        </Button.Styles>
-                    </Button>
-                </Grid>
-            </Border>
-        </Grid>
+        </Border>
     </Grid>
 </UserControl>

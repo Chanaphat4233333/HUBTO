@@ -26,19 +26,15 @@ public partial class HomeView : UserControl
 
     public void OnPlcClicked(object? sender, RoutedEventArgs e)
     {
-        ImageOverlayPanel.IsVisible = true;
-    }
-
-    public void OnCloseOverlayClicked(object? sender, RoutedEventArgs e)
-    {
-        ImageOverlayPanel.IsVisible = false;
-    }
-
-    public void OnOverlayBackgroundPressed(object? sender, PointerPressedEventArgs e)
-    {
-        if (e.Source == ImageOverlayPanel)
+        var zoomWindow = new PlcZoomWindow();
+        // Check if we can find the parent window to set it as owner, or just Show it
+        if (VisualRoot is Window parentWindow)
         {
-            ImageOverlayPanel.IsVisible = false;
+            zoomWindow.Show(parentWindow);
+        }
+        else
+        {
+            zoomWindow.Show();
         }
     }
 
